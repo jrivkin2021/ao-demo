@@ -1,0 +1,42 @@
+port: 3000
+defaults:
+  runtime: tmux
+  agent: claude-code
+  workspace: worktree
+  notifiers:
+    - desktop
+    - openclaw
+projects:
+  ao-demo:
+    name: ao-demo
+    sessionPrefix: ad
+    repo: jrivkin2021/ao-demo
+    path: /home/jrivkin/ao-demo
+    defaultBranch: main
+    agentRules: |-
+      Always run tests before pushing.
+      Use conventional commits (feat:, fix:, chore:, docs:, refactor:, test:).
+      Link issue numbers in commit messages.
+      Write clear commit messages that explain WHY, not just WHAT.
+notifiers:
+  openclaw:
+    plugin: openclaw
+    url: http://127.0.0.1:18789/hooks/agent
+    token: ao-hooks-token-2026
+reactions:
+  ci-failed:
+    auto: true
+    action: send-to-agent
+    retries: 2
+  changes-requested:
+    auto: true
+    action: send-to-agent
+    escalateAfter: 30m
+  approved-and-green:
+    auto: false
+    action: notify
+notificationRouting:
+  urgent: [desktop, openclaw]
+  action: [desktop, openclaw]
+  warning: [openclaw]
+  info: [openclaw]
