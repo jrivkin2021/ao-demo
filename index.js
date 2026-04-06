@@ -1,1 +1,4 @@
-console.log("Hello from AO Demo!");
+const { greet } = require('./greet');
+
+console.log(greet());
+console.log(greet('AO Demo'));
